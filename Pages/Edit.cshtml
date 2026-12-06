@@ -1,0 +1,134 @@
+@page
+@model EditModel
+@{
+    ViewData["Title"] = "Edit log book";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Bound book</p>
+            <h1>Edit log book entry</h1>
+            <p class="lede">Inventory @Model.InventoryId. Saving updates the current row. The previous version stays in the history.</p>
+        </div>
+    </header>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message <a href="/">Back to the log book</a></p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    @if (Model.Entry.ProductId > 0 || Model.ErrorMessage is null && Model.InventoryId > 0)
+    {
+        <form method="post" class="sheet ops">
+            <input type="hidden" asp-for="InventoryId" />
+            <input type="hidden" asp-for="Entry.ProductId" />
+            <div class="ops-row">
+                <label>
+                    Manufacturer
+                    <input asp-for="Entry.ManufactureName" maxlength="200" required />
+                </label>
+                <label>
+                    Model
+                    <input asp-for="Entry.ModelName" maxlength="200" required />
+                </label>
+                <label>
+                    Product
+                    <input asp-for="Entry.ProductName" maxlength="200" required />
+                </label>
+                <label>
+                    Serial number
+                    <input asp-for="Entry.SerialNumber" maxlength="50" />
+                </label>
+            </div>
+            <div class="ops-row">
+                <label>
+                    Type
+                    <input asp-for="Entry.TypeCode" maxlength="50" required />
+                </label>
+                <label>
+                    Caliber or gauge
+                    <input asp-for="Entry.Caliber" maxlength="50" />
+                </label>
+                <label>
+                    Status
+                    <input asp-for="Entry.StatusName" maxlength="50" required />
+                </label>
+                <label>
+                    Box
+                    <input asp-for="Entry.InvLocBoxNumber" type="number" step="1" />
+                </label>
+            </div>
+            <div class="ops-row">
+                <label>
+                    Acquire date
+                    <input asp-for="Entry.AcquireDate" type="date" />
+                </label>
+                <label>
+                    Approval date
+                    <input asp-for="Entry.ApprovalDate" type="date" />
+                </label>
+                <label>
+                    Acquired from
+                    <input asp-for="Entry.AcquiredFromName" maxlength="200" />
+                </label>
+                <label>
+                    Acquired-from FFL
+                    <input asp-for="Entry.AcquiredFromFFL" maxlength="50" />
+                </label>
+            </div>
+            <div class="ops-row">
+                <label>
+                    Invoice date
+                    <input asp-for="Entry.InvoiceDate" type="date" />
+                </label>
+                <label>
+                    Invoice number
+                    <input asp-for="Entry.InvoiceNumber" maxlength="20" />
+                </label>
+                <label>
+                    Invoice id
+                    <input asp-for="Entry.InvoiceId" type="number" step="1" />
+                </label>
+                <label>
+                    Customer
+                    <input asp-for="Entry.CustomerName" maxlength="200" />
+                </label>
+                <label>
+                    Customer type
+                    <input asp-for="Entry.CustomerTypeId" type="number" step="1" />
+                </label>
+            </div>
+            <label>
+                Customer address
+                <input asp-for="Entry.CustomerAddress" maxlength="300" />
+            </label>
+            <div class="ops-row">
+                <label>
+                    Transfer FFL name
+                    <input asp-for="Entry.FflDealerName" maxlength="200" />
+                </label>
+                <label>
+                    Transfer FFL number
+                    <input asp-for="Entry.FflNumber" maxlength="50" />
+                </label>
+                <label>
+                    Changed by
+                    <input asp-for="Entry.CreateByName" maxlength="100" required />
+                </label>
+            </div>
+            <label>
+                Comment
+                <textarea asp-for="Entry.BookComment" rows="3" maxlength="500"></textarea>
+            </label>
+            <div class="actions">
+                <button type="submit">Save entry</button>
+                <a href="/">Cancel</a>
+            </div>
+        </form>
+    }
+</div>

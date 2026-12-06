@@ -1,0 +1,59 @@
+@page
+@model AcquisitionsPrintModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Acquisitions by date</title>
+    <link rel="stylesheet" href="~/css/print-report.css" />
+</head>
+<body>
+    <p class="toolbar">
+        <button type="button" onclick="window.print()">Print or save as PDF</button>
+        <a href="/Reports/AcquisitionsByDateRange?Start=@Model.Start.ToString("yyyy-MM-dd")&End=@Model.End.ToString("yyyy-MM-dd")">Back to report</a>
+    </p>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error">@Model.ErrorMessage</p>
+    }
+    else
+    {
+        <h1>Acquisitions by date</h1>
+        <p class="sub">@Model.Start.ToString("MMMM d, yyyy") through @Model.End.ToString("MMMM d, yyyy") · @Model.Firearms.Count firearms · @Model.CostTotal.ToString("C0")</p>
+        @if (Model.Firearms.Count == 0)
+        {
+            <p>No firearms in this range.</p>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Received</th>
+                        <th>Vendor</th>
+                        <th>Firearm</th>
+                        <th>Serial number</th>
+                        <th class="num">Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Model.Firearms)
+                    {
+                        <tr>
+                            <td>@line.DateLabel</td>
+                            <td>@line.VendorName</td>
+                            <td>@line.ProductName</td>
+                            <td>@line.SerialNumber</td>
+                            <td class="num">@line.PriceLabel</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
+</body>
+</html>

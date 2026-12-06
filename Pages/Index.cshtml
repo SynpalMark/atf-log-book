@@ -1,0 +1,221 @@
+@page
+@model IndexModel
+
+<div class="page log-page">
+    <header class="mast screen-only">
+        <div>
+            <p class="kicker">Bound book</p>
+            <h1>ATF Log Book</h1>
+            <p class="lede">Acquisition and disposition record. Each line is one firearm, from the dealer it was received from to the dealer it was transferred to.</p>
+        </div>
+        <dl class="stats">
+            <div>
+                <dt>On the book</dt>
+                <dd>@Model.Lines.Count</dd>
+            </div>
+            <div>
+                <dt>In stock</dt>
+                <dd>@Model.InStockCount</dd>
+            </div>
+            <div>
+                <dt>Disposed</dt>
+                <dd>@Model.DisposedCount</dd>
+            </div>
+        </dl>
+    </header>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message</p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    <div class="sheet screen-only">
+        <div class="toolbar">
+            <label class="search">
+                <span class="sr">Search serial, name, or FFL</span>
+                <input id="log-search" type="search" placeholder="Serial, name, FFL, or acquisition date" autocomplete="off" />
+            </label>
+            <div class="actions">
+                <a href="/Print" target="_blank">Print</a>
+                <a asp-page-handler="Download">Download</a>
+            </div>
+            <div class="filters" role="group" aria-label="Status">
+                <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-filter="open" aria-pressed="false">In stock</button>
+                <button type="button" class="chip" data-filter="disposed" aria-pressed="false">Disposed</button>
+            </div>
+        </div>
+        <p class="count" id="log-count">@Model.Lines.Count @(Model.Lines.Count == 1 ? "firearm" : "firearms") in book order</p>
+
+        @if (Model.Lines.Count == 0 && Model.ErrorMessage is null)
+        {
+            <p class="empty">No firearms are on the log yet.</p>
+        }
+
+        <div class="headings" aria-hidden="true">
+            <span>Firearm</span>
+            <span>Acquisition</span>
+            <span>Disposition</span>
+            <span></span>
+        </div>
+
+        <div id="log-rows">
+            @foreach (var line in Model.Lines)
+            {
+                var status = line.Disposed ? "disposed" : "open";
+                <article class="entry" data-status="@status" data-search="@line.SearchText">
+                    <div class="entry-main">
+                        <div class="firearm">
+                            <div class="title-row">
+                                <p class="product">@line.ProductName</p>
+                                <span>
+                                    @if (line.HasChanges)
+                                    {
+                                        <button type="button" class="stamp changes" aria-expanded="false">Changed</button>
+                                    }
+                                    <span class="stamp @(line.Disposed ? "is-closed" : "is-open")">@line.Stamp</span>
+                                </span>
+                            </div>
+                            <p class="meta">@LogBookRow.Show(line.BookManufacturer) · @line.TypeLabel · @LogBookRow.Show(line.Caliber)</p>
+                            <p class="serial">@line.SerialNumber</p>
+                            @if (line.InvLocBoxNumber is not null)
+                            {
+                                <p class="box">Box @line.InvLocBoxNumber</p>
+                            }
+                        </div>
+                        <div>
+                            <p class="label">Acquired</p>
+                            <p class="date">@LogBookRow.BookDate(line.AcquireDate)</p>
+                            <p>@LogBookRow.Show(line.AcquiredFromName)</p>
+                            <p class="ffl">@LogBookRow.Show(line.AcquiredFromFFL)</p>
+                        </div>
+                        <div>
+                            @if (line.HasTransfer)
+                            {
+                                <p class="label">Disposed</p>
+                                <p class="date">@LogBookRow.BookDate(line.InvoiceDate)</p>
+                                <p>@LogBookRow.Show(line.Transferee)</p>
+                                <p class="ffl">@LogBookRow.Show(line.CustomerAddress)</p>
+                                <p class="ffl">@LogBookRow.Show(line.FflNumber)</p>
+                                @if (!string.IsNullOrWhiteSpace(line.InvoiceNumber))
+                                {
+                                    <p class="box">Invoice @line.InvoiceNumber</p>
+                                }
+                                else if (line.InvoiceId is not null)
+                                {
+                                    <p class="box">Invoice @line.InvoiceId</p>
+                                }
+                            }
+                            else
+                            {
+                                <p class="label">Disposition</p>
+                                <p>Open — still in stock</p>
+                            }
+                        </div>
+                        <div class="row-actions">
+                            <a class="edit" href="/Edit?inventoryId=@line.InventoryId">Edit</a>
+                            <button type="button" class="details" aria-expanded="false" aria-controls="record-@line.RowKey">Details</button>
+                        </div>
+                    </div>
+                    @if (line.HasChanges)
+                    {
+                        <div class="history" hidden>
+                            <h2>Change history</h2>
+                            @foreach (var revision in line.Revisions)
+                            {
+                                <section>
+                                    <p class="meta">Earlier version @revision.Number@(string.IsNullOrWhiteSpace(revision.ChangedOn) ? "" : $" · changed {revision.ChangedOn}")@(string.IsNullOrWhiteSpace(revision.RecordedBy) ? "" : $" · recorded by {revision.RecordedBy}")</p>
+                                    @if (revision.Fields.Count == 0)
+                                    {
+                                        <p>This version matches the next one on the book fields.</p>
+                                    }
+                                    else
+                                    {
+                                        <table class="report">
+                                            <thead>
+                                                <tr>
+                                                    <th>Field</th>
+                                                    <th>Was</th>
+                                                    <th>Became</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var field in revision.Fields)
+                                                {
+                                                    <tr>
+                                                        <td>@field.Label</td>
+                                                        <td>@(string.IsNullOrWhiteSpace(field.Before) ? "—" : field.Before)</td>
+                                                        <td>@(string.IsNullOrWhiteSpace(field.After) ? "—" : field.After)</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    }
+                                </section>
+                            }
+                        </div>
+                    }
+                    <div class="record" id="record-@line.RowKey" hidden>
+                        <section>
+                            <h2>Firearm</h2>
+                            <dl>
+                                <div><dt>Manufacturer</dt><dd>@LogBookRow.Show(line.ManufactureName)</dd></div>
+                                @if (line.IsImported)
+                                {
+                                    <div><dt>Importer</dt><dd>@LogBookRow.ImporterName</dd></div>
+                                }
+                                <div><dt>Model</dt><dd>@LogBookRow.Show(line.ModelName)</dd></div>
+                                <div><dt>Product</dt><dd>@line.ProductName</dd></div>
+                                <div><dt>Type</dt><dd>@line.TypeLabel</dd></div>
+                                <div><dt>Caliber</dt><dd>@LogBookRow.Show(line.Caliber)</dd></div>
+                                <div><dt>Serial number</dt><dd>@line.SerialNumber</dd></div>
+                                <div><dt>Status</dt><dd>@LogBookRow.Show(line.StatusName)</dd></div>
+                                <div><dt>Box</dt><dd>@LogBookRow.Show(line.InvLocBoxNumber)</dd></div>
+                            </dl>
+                        </section>
+                        <section>
+                            <h2>Acquisition</h2>
+                            <dl>
+                                <div><dt>Acquire date</dt><dd>@LogBookRow.BookDate(line.AcquireDate)</dd></div>
+                                <div><dt>Approval date</dt><dd>@LogBookRow.BookDate(line.ApprovalDate)</dd></div>
+                                <div><dt>Acquired from</dt><dd>@LogBookRow.Show(line.AcquiredFromName)</dd></div>
+                                <div><dt>Acquired-from FFL</dt><dd>@LogBookRow.Show(line.AcquiredFromFFL)</dd></div>
+                                <div><dt>Vendor</dt><dd>@LogBookRow.Show(line.VendorId)</dd></div>
+                                <div><dt>Acquisition</dt><dd>@line.AcquisitionId</dd></div>
+                                <div><dt>Acquisition detail</dt><dd>@line.AcquisitionDetailId</dd></div>
+                                <div><dt>Receive</dt><dd>@line.ReceiveId</dd></div>
+                                <div><dt>Receive detail</dt><dd>@line.ReceiveDetailId</dd></div>
+                                <div><dt>Invoice detail</dt><dd>@LogBookRow.Show(line.InvoiceDetailId)</dd></div>
+                            </dl>
+                        </section>
+                        <section>
+                            <h2>Disposition</h2>
+                            <dl>
+                                @if (line.HasTransfer)
+                                {
+                                    <div><dt>Invoice date</dt><dd>@LogBookRow.BookDate(line.InvoiceDate)</dd></div>
+                                    <div><dt>Invoice number</dt><dd>@LogBookRow.Show(line.InvoiceNumber)</dd></div>
+                                    <div><dt>Invoice</dt><dd>@LogBookRow.Show(line.InvoiceId)</dd></div>
+                                    <div><dt>Customer</dt><dd>@LogBookRow.Show(line.CustomerName)</dd></div>
+                                    <div><dt>Customer address</dt><dd>@LogBookRow.Show(line.CustomerAddress)</dd></div>
+                                    <div><dt>Customer type</dt><dd>@LogBookRow.Show(line.CustomerTypeId)</dd></div>
+                                    <div><dt>FFL dealer</dt><dd>@LogBookRow.Show(line.FflDealerName)</dd></div>
+                                    <div><dt>Disposition FFL</dt><dd>@LogBookRow.Show(line.FflNumber)</dd></div>
+                                }
+                                else
+                                {
+                                    <div><dt>Disposition</dt><dd>Still in stock — no transfer on this record</dd></div>
+                                }
+                            </dl>
+                        </section>
+                    </div>
+                </article>
+            }
+        </div>
+        <p class="empty" id="log-none" hidden>No firearm matches that search or status.</p>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+# --- build output ---
+bin/
+obj/
+publish/
+TestResults/
+*.nupkg
+
+# --- IDE / OS ---
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+
+# --- secrets and local config: never commit ---
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.Production.json
+appsettings.Staging.json
+secrets*.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# --- publish profiles (can embed hosts, users, passwords) ---
+*.pubxml
+*.pubxml.user
+*.publishsettings
+**/Properties/PublishProfiles/
+
+# --- local data dumps / exports ---
+*.bak
+*.bacpac
+*.mdf
+*.ldf
+*.rds
+*.csv
+App_Data/
+*.log
+appsettings.Development.json
+
+# --- demo runtime data: the live JSON file is created from seed/ on first run ---
+/context/*
+!/context/.gitkeep

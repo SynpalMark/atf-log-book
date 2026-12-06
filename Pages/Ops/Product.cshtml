@@ -1,0 +1,92 @@
+@page
+@model ProductModel
+@{
+    ViewData["Title"] = "New product";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Operations</p>
+            <h1>New product</h1>
+            <p class="lede">Adds the product, manufacturer, and company product record.</p>
+        </div>
+    </header>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message</p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    <form method="post" class="sheet ops">
+        <div class="ops-row">
+            <label>
+                Name
+                <input asp-for="ProductName" maxlength="100" required />
+            </label>
+            <label>
+                Manufacturer
+                <select asp-for="ManufactureId">
+                    <option value="">Choose</option>
+                    @foreach (var maker in Model.Manufacturers)
+                    {
+                        <option value="@maker.ManufactureId">@maker.ManufactureName</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Product number
+                <input asp-for="ProductNumber" type="number" step="0.01" required />
+            </label>
+            <label>
+                Pack
+                <input asp-for="ProductPack" maxlength="50" />
+            </label>
+        </div>
+        <label>
+            Description
+            <textarea asp-for="ProductDescription" rows="3"></textarea>
+        </label>
+        <div class="ops-row">
+            <label>
+                Model
+                <input asp-for="ModelName" maxlength="100" />
+            </label>
+            <label>
+                Type
+                <input asp-for="TypeCode" maxlength="20" placeholder="PI, RI, SG" />
+            </label>
+            <label>
+                Caliber or gauge
+                <input asp-for="Caliber" maxlength="50" />
+            </label>
+        </div>
+        <div class="ops-row">
+            <label>
+                Pack quantity
+                <input asp-for="Quantity" type="number" min="1" step="1" />
+            </label>
+            <label>
+                Quantity name
+                <input asp-for="QuantityName" maxlength="100" />
+            </label>
+            <label>
+                Parent product id
+                <input asp-for="ParentProductId" type="number" min="0" step="1" />
+            </label>
+            <label>
+                Parent quantity
+                <input asp-for="ParentProductQty" type="number" min="1" step="1" />
+            </label>
+        </div>
+        <label class="check">
+            <input asp-for="IsWeb" />
+            Show on the web
+        </label>
+        <button type="submit">Add product</button>
+    </form>
+</div>

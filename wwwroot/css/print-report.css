@@ -1,0 +1,71 @@
+@page {
+  size: landscape;
+  margin: 0.5in;
+}
+
+body {
+  margin: 0;
+  color: black;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11pt;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 11pt;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 9pt;
+}
+
+.toolbar {
+  margin: 0 0 0.75rem;
+}
+
+.toolbar a,
+.toolbar button {
+  margin-right: 0.75rem;
+  font: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 0.85rem;
+  font-size: 8.5pt;
+}
+
+th,
+td {
+  border: 1px solid black;
+  padding: 3px 4px;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead {
+  display: table-header-group;
+}
+
+.num {
+  text-align: right;
+}
+
+.error {
+  color: #7c2f1e;
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+}

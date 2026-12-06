@@ -1,0 +1,163 @@
+@page
+@model PrintModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Acquisition and Disposition Record</title>
+    <style>
+        @@page {
+            size: landscape;
+            margin: 0.4in;
+        }
+
+        body {
+            margin: 0;
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 9pt;
+        }
+
+        .toolbar {
+            margin: 0 0 0.75rem;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        button {
+            height: 2rem;
+            padding: 0 0.75rem;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 2px 3px;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        thead { display: table-header-group; }
+
+        .identity th {
+            border: 0;
+            padding: 0 0 6px;
+            font-size: 11pt;
+            font-weight: 600;
+        }
+
+        .identity span { margin-right: 1.5rem; }
+
+        .group th {
+            text-align: center;
+            font-size: 9pt;
+        }
+
+        .labels th {
+            font-size: 7pt;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .c-date { width: 8%; }
+        .c-serial { width: 10%; }
+        .c-type { width: 7%; }
+        .c-cal { width: 7%; }
+        .c-model { width: 9%; }
+        .c-name { width: 12%; }
+
+        td { font-size: 8pt; }
+
+        .sheet + .sheet { margin-top: 1.5rem; }
+
+        .error { color: #7c2f1e; }
+
+        @@media print {
+            .toolbar { display: none; }
+            .sheet {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                break-after: page;
+                page-break-after: always;
+            }
+            .sheet:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+            .sheet + .sheet { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <p class="toolbar">
+        <button type="button" onclick="window.print()">Print or save as PDF</button>
+        <a href="/">Back to log book</a>
+    </p>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error">@Model.ErrorMessage</p>
+    }
+    else
+    {
+        @foreach (var book in Model.Pages)
+        {
+            <table class="sheet">
+                <thead>
+                    <tr class="identity">
+                        <th colspan="10">
+                            <span>Name: @(string.IsNullOrWhiteSpace(Model.DealerName) ? "____________________" : Model.DealerName)</span>
+                            <span>FFL# @(string.IsNullOrWhiteSpace(Model.DealerFfl) ? "____________________" : Model.DealerFfl)</span>
+                            <span>Page# @book.Number</span>
+                        </th>
+                    </tr>
+                    <tr class="group">
+                        <th colspan="5">Description of firearm</th>
+                        <th colspan="2">Receipt</th>
+                        <th colspan="3">Disposition</th>
+                    </tr>
+                    <tr class="labels">
+                        <th>Manufacturer, importer (if any), or “privately made firearm” (PMF)</th>
+                        <th class="c-model">Model</th>
+                        <th class="c-serial">Serial No.</th>
+                        <th class="c-type">Type</th>
+                        <th class="c-cal">Caliber or Gauge</th>
+                        <th class="c-date">Date</th>
+                        <th>Name and address of nonlicensee, or if licensee, name and licensee No.</th>
+                        <th class="c-date">Date</th>
+                        <th class="c-name">Name</th>
+                        <th>Address of nonlicensee; license No. of licensee; or Form 4473 transaction No. if such forms filed numerically</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in book.Lines)
+                    {
+                        <tr>
+                            <td>@line.BookManufacturer</td>
+                            <td>@line.BookModel</td>
+                            <td>@line.SerialNumber</td>
+                            <td>@(string.IsNullOrWhiteSpace(line.TypeCode) ? "" : line.TypeLabel)</td>
+                            <td>@line.Caliber</td>
+                            <td>@LogBookRow.BookDate(line.AcquireDate, blank: true)</td>
+                            <td>@line.ReceiptFrom</td>
+                            <td>@(line.HasTransfer ? LogBookRow.BookDate(line.InvoiceDate, blank: true) : "")</td>
+                            <td>@(line.HasTransfer ? line.Transferee : "")</td>
+                            <td>@line.DispositionReference</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
+</body>
+</html>

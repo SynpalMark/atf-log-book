@@ -1,0 +1,128 @@
+@page
+@model InvoiceModel
+@{
+    ViewData["Title"] = "New invoice";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Sales</p>
+            <h1>New invoice</h1>
+            <p class="lede">Add products and a discount on each line. Put the transfer FFL on the invoice when the firearm ships to a dealer.</p>
+        </div>
+    </header>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message</p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    <form class="sheet range" method="get">
+        <input type="hidden" name="CustomerId" value="@Model.CustomerId" />
+        <label>
+            Find a product
+            <input type="search" name="Q" value="@Model.Q" placeholder="Name or product id" />
+        </label>
+        <button type="submit">Search</button>
+    </form>
+    @if (Model.Matches.Count > 0)
+    {
+        <div class="sheet">
+            <table class="report">
+                <thead>
+                    <tr><th>Product id</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Matches)
+                    {
+                        <tr>
+                            <td>@product.ProductId</td>
+                            <td>@product.ProductName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <form method="post" class="sheet ops">
+        <div class="ops-row">
+            <label>
+                Customer id
+                <input asp-for="CustomerId" type="number" min="1" step="1" required />
+            </label>
+            <label>
+                Customer
+                <input value="@Model.CustomerName" readonly />
+            </label>
+            <label>
+                Invoice date
+                <input asp-for="InvoiceDate" type="date" required />
+            </label>
+            <label>
+                PO number
+                <input asp-for="PoNumber" maxlength="30" />
+            </label>
+        </div>
+        <div class="ops-row">
+            <label>
+                Shipping
+                <input asp-for="ShippingAmount" type="number" min="0" step="0.01" />
+            </label>
+            <label>
+                Transfer FFL name
+                <input asp-for="FflDealerName" maxlength="100" />
+            </label>
+            <label>
+                FFL number
+                <input asp-for="FflNumber" maxlength="30" />
+            </label>
+        </div>
+        <table class="report">
+            <thead>
+                <tr>
+                    <th>Product id</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Price</th>
+                    <th class="num">Discount</th>
+                    <th>Serial number</th>
+                </tr>
+            </thead>
+            <tbody id="inv-lines">
+                @for (var i = 0; i < Model.Lines.Count; i++)
+                {
+                    <tr>
+                        <td><input name="Lines[@i].ProductId" type="number" min="0" step="1" value="@Model.Lines[i].ProductId" /></td>
+                        <td><input name="Lines[@i].Quantity" type="number" min="0" step="1" value="@Model.Lines[i].Quantity" /></td>
+                        <td><input name="Lines[@i].PerPrice" type="number" min="0" step="0.01" value="@Model.Lines[i].PerPrice" /></td>
+                        <td><input name="Lines[@i].DiscountAmount" type="number" min="0" step="0.01" value="@Model.Lines[i].DiscountAmount" /></td>
+                        <td><input name="Lines[@i].SerialNumber" value="@Model.Lines[i].SerialNumber" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="actions">
+            <button type="button" id="add-line">Add line</button>
+            <button type="submit">Create invoice</button>
+        </div>
+    </form>
+</div>
+<script>
+    document.getElementById("add-line").addEventListener("click", function () {
+        var body = document.getElementById("inv-lines");
+        var index = body.querySelectorAll("tr").length;
+        var row = document.createElement("tr");
+        row.innerHTML =
+            '<td><input name="Lines[' + index + '].ProductId" type="number" min="0" step="1" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].Quantity" type="number" min="0" step="1" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].PerPrice" type="number" min="0" step="0.01" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].DiscountAmount" type="number" min="0" step="0.01" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].SerialNumber" /></td>';
+        body.appendChild(row);
+    });
+</script>

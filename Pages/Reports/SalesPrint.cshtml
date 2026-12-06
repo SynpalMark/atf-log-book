@@ -1,0 +1,67 @@
+@page
+@model SalesPrintModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Sales by date</title>
+    <link rel="stylesheet" href="~/css/print-report.css" />
+</head>
+<body>
+    <p class="toolbar">
+        <button type="button" onclick="window.print()">Print or save as PDF</button>
+        <a href="/Reports/SalesByDateRange?Start=@Model.Start.ToString("yyyy-MM-dd")&End=@Model.End.ToString("yyyy-MM-dd")">Back to report</a>
+    </p>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error">@Model.ErrorMessage</p>
+    }
+    else
+    {
+        <h1>Sales by date</h1>
+        <p class="sub">@Model.Start.ToString("MMMM d, yyyy") through @Model.End.ToString("MMMM d, yyyy") · @Model.Lines.Count invoices</p>
+        @if (Model.Lines.Count == 0)
+        {
+            <p>No sales in this range.</p>
+        }
+        else
+        {
+            @foreach (var invoice in Model.Lines)
+            {
+                <h2>@invoice.DateLabel · @invoice.InvoiceLabel · @invoice.CustomerName · @invoice.FflDealerName @invoice.FflNumber · @invoice.TotalLabel</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Serial number</th>
+                            <th class="num">Qty</th>
+                            <th class="num">Price</th>
+                            <th class="num">Discount</th>
+                            <th class="num">Amount</th>
+                            <th>Inventory</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var line in invoice.DetailJson)
+                        {
+                            <tr>
+                                <td>@line.ProductName</td>
+                                <td>@line.SerialNumber</td>
+                                <td class="num">@line.Quantity</td>
+                                <td class="num">@line.PriceLabel</td>
+                                <td class="num">@line.DiscountLabel</td>
+                                <td class="num">@line.AmountLabel</td>
+                                <td>@(line.InventoryId?.ToString() ?? "")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        }
+    }
+</body>
+</html>

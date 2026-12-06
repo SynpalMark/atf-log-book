@@ -1,0 +1,111 @@
+@page
+@model CheckInModel
+@{
+    ViewData["Title"] = "Check in firearms";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Operations</p>
+            <h1>Check in firearms</h1>
+            <p class="lede">Receive firearms against an acquisition. One serial number per firearm.</p>
+        </div>
+    </header>
+
+    <form class="sheet range" method="get">
+        <label>
+            Acquisition
+            <select name="AcquisitionId">
+                <option value="">Choose</option>
+                @foreach (var item in Model.Acquisitions)
+                {
+                    <option value="@item.AcquisitionId" selected="@(item.AcquisitionId == Model.AcquisitionId ? "selected" : null)">@item.Label</option>
+                }
+            </select>
+        </label>
+        <button type="submit">Open</button>
+    </form>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message</p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    @if (Model.AcquisitionId is > 0)
+    {
+        <form method="post" class="sheet ops">
+            <input type="hidden" asp-for="AcquisitionId" />
+            <div class="ops-row">
+                <label>
+                    Receive date
+                    <input asp-for="ReceiveDate" type="date" required />
+                </label>
+                <label>
+                    Location
+                    <select asp-for="LocationId">
+                        @foreach (var location in Model.Locations)
+                        {
+                            <option value="@location.LocationId">@location.LocationName</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    Vendor invoice
+                    <input asp-for="InvoiceNumber" maxlength="20" required />
+                </label>
+                <label>
+                    Invoice amount
+                    <input asp-for="InvoiceAmount" type="number" min="0" step="0.01" required />
+                </label>
+            </div>
+
+            @if (Model.Details.Count == 0)
+            {
+                <p class="empty">That acquisition has no open detail lines.</p>
+            }
+            else
+            {
+                <table class="report">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="num">Ordered</th>
+                            <th class="num">Receive</th>
+                            <th class="num">Price</th>
+                            <th>Serial numbers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.Details.Count; i++)
+                        {
+                            var detail = Model.Details[i];
+                            <tr>
+                                <td>
+                                    @detail.ItemName
+                                    <span class="meta">@detail.ProductId</span>
+                                    <input type="hidden" name="Lines[@i].ProductId" value="@detail.ProductId" />
+                                </td>
+                                <td class="num">@detail.ItemQuantity.ToString("0.##")</td>
+                                <td class="num">
+                                    <input name="Lines[@i].Quantity" type="number" min="0" step="1" value="0" />
+                                </td>
+                                <td class="num">
+                                    <input name="Lines[@i].PerPrice" type="number" min="0" step="0.01" value="@detail.ItemPerAmount.ToString("0.00")" />
+                                </td>
+                                <td>
+                                    <textarea name="Lines[@i].Serials" rows="3" placeholder="One serial per line"></textarea>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <button type="submit">Check in</button>
+            }
+        </form>
+    }
+</div>

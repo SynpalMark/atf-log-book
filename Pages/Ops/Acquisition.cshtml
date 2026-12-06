@@ -1,0 +1,111 @@
+@page
+@model AcquisitionModel
+@{
+    ViewData["Title"] = "New acquisition";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Operations</p>
+            <h1>New acquisition</h1>
+            <p class="lede">Creates the acquisition and its detail lines.</p>
+        </div>
+    </header>
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">
+            @Model.Message
+            @if (Model.CreatedId is not null)
+            {
+                <a href="/Ops/CheckIn?AcquisitionId=@Model.CreatedId">Check these firearms in</a>
+            }
+        </p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    <form class="sheet range" method="get">
+        <label>
+            Find a product
+            <input type="search" name="Q" value="@Model.Q" placeholder="Name or product id" />
+        </label>
+        <button type="submit">Search</button>
+    </form>
+    @if (Model.Matches.Count > 0)
+    {
+        <div class="sheet">
+            <table class="report">
+                <thead>
+                    <tr><th>Product id</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Matches)
+                    {
+                        <tr>
+                            <td>@product.ProductId</td>
+                            <td>@product.ProductName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <form method="post" class="sheet ops">
+        <div class="ops-row">
+            <label>
+                Vendor
+                <select asp-for="VendorId">
+                    <option value="">Choose</option>
+                    @foreach (var vendor in Model.Vendors)
+                    {
+                        <option value="@vendor.VendorId">@vendor.VendorName</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Approval date
+                <input asp-for="ApprovalDate" type="date" required />
+            </label>
+        </div>
+        <table class="report">
+            <thead>
+                <tr>
+                    <th>Product id</th>
+                    <th class="num">Quantity</th>
+                    <th class="num">Price each</th>
+                </tr>
+            </thead>
+            <tbody id="acq-lines">
+                @for (var i = 0; i < Model.Lines.Count; i++)
+                {
+                    <tr>
+                        <td><input name="Lines[@i].ProductId" type="number" min="0" step="1" value="@Model.Lines[i].ProductId" /></td>
+                        <td><input name="Lines[@i].Quantity" type="number" min="0" step="1" value="@Model.Lines[i].Quantity" /></td>
+                        <td><input name="Lines[@i].PerPrice" type="number" min="0" step="0.01" value="@Model.Lines[i].PerPrice" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="actions">
+            <button type="button" id="add-line">Add line</button>
+            <button type="submit">Create acquisition</button>
+        </div>
+    </form>
+</div>
+<script>
+    document.getElementById("add-line").addEventListener("click", function () {
+        var body = document.getElementById("acq-lines");
+        var index = body.querySelectorAll("tr").length;
+        var row = document.createElement("tr");
+        row.innerHTML =
+            '<td><input name="Lines[' + index + '].ProductId" type="number" min="0" step="1" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].Quantity" type="number" min="0" step="1" value="0" /></td>' +
+            '<td><input name="Lines[' + index + '].PerPrice" type="number" min="0" step="0.01" value="0" /></td>';
+        body.appendChild(row);
+    });
+</script>

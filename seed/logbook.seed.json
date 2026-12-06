@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "next": {
+    "inventoryId": 2011,
+    "productId": 15,
+    "customerId": 5,
+    "invoiceId": 505,
+    "invoiceDetailId": 6,
+    "acquisitionId": 13,
+    "acquisitionDetailId": 106,
+    "receiveId": 4,
+    "receiveDetailId": 6
+  },
+  "vendors": [
+    {
+      "vendorId": 21,
+      "vendorName": "Cedar Ridge Supply",
+      "ffl": "DEMO-11-11111"
+    },
+    {
+      "vendorId": 22,
+      "vendorName": "Harbor Imports LLC",
+      "ffl": "DEMO-22-22222"
+    },
+    {
+      "vendorId": 23,
+      "vendorName": "Pinecrest Outfitters",
+      "ffl": "DEMO-33-33333"
+    }
+  ],
+  "locations": [
+    {
+      "locationId": 1,
+      "locationName": "Demo Vault A"
+    },
+    {
+      "locationId": 2,
+      "locationName": "Demo Counter"
+    }
+  ],
+  "manufacturers": [
+    {
+      "manufactureId": 31,
+      "manufactureName": "Summit Arms"
+    },
+    {
+      "manufactureId": 32,
+      "manufactureName": "Lakeside Firearms"
+    },
+    {
+      "manufactureId": 33,
+      "manufactureName": "Ridgeline Works"
+    }
+  ],
+  "products": [
+    {
+      "productId": 11,
+      "productNumber": 11.0,
+      "productPack": "EA",
+      "productName": "Summit Trail-22 Rifle",
+      "productDescription": "Summit Trail-22 Rifle",
+      "parentProductQty": 1,
+      "isWeb": false,
+      "quantity": 1,
+      "quantityName": "Each",
+      "manufactureId": 31,
+      "modelName": "Trail-22",
+      "typeCode": "Rifle",
+      "caliber": "22 LR"
+    },
+    {
+      "productId": 12,
+      "productNumber": 12.0,
+      "productPack": "EA",
+      "productName": "Lakeside Harbor Compact Pistol",
+      "productDescription": "Lakeside Harbor Compact Pistol",
+      "parentProductQty": 1,
+      "isWeb": false,
+      "quantity": 1,
+      "quantityName": "Each",
+      "manufactureId": 32,
+      "modelName": "Harbor Compact",
+      "typeCode": "Pistol",
+      "caliber": "9mm"
+    },
+    {
+      "productId": 13,
+      "productNumber": 13.0,
+      "productPack": "EA",
+      "productName": "Ridgeline Scout 12 Shotgun",
+      "productDescription": "Ridgeline Scout 12 Shotgun",
+      "parentProductQty": 1,
+      "isWeb": false,
+      "quantity": 1,
+      "quantityName": "Each",
+      "manufactureId": 33,
+      "modelName": "Scout 12",
+      "typeCode": "Shotgun",
+      "caliber": "12 GA"
+    },
+    {
+      "productId": 14,
+      "productNumber": 14.0,
+      "productPack": "EA",
+      "productName": "Summit Cleaning Kit",
+      "productDescription": "Summit Cleaning Kit",
+      "parentProductQty": 1,
+      "isWeb": false,
+      "quantity": 1,
+      "quantityName": "Each",
+      "manufactureId": 31
+    }
+  ],
+  "customerTypes": [
+    {
+      "customerTypeId": 1,
+      "customerTypeName": "Individual"
+    },
+    {
+      "customerTypeId": 2,
+      "customerTypeName": "Licensed dealer"
+    }
+  ],
+  "customers": [
+    {
+      "customerId": 1,
+      "customerName": "Alex Rivera",
+      "firstName": "Alex",
+      "lastName": "Rivera",
+      "customerTypeId": 1,
+      "email": "alex.rivera@example.com",
+      "phone": "555-0101",
+      "street01": "100 Example Ave",
+      "cityName": "Demo City",
+      "stateAbr": "TX",
+      "zipCode5": "00001"
+    },
+    {
+      "customerId": 2,
+      "customerName": "Jordan Blake",
+      "firstName": "Jordan",
+      "lastName": "Blake",
+      "customerTypeId": 1,
+      "email": "jordan.blake@example.com",
+      "phone": "555-0102",
+      "street01": "200 Sample St",
+      "cityName": "Demo City",
+      "stateAbr": "TX",
+      "zipCode5": "00002"
+    },
+    {
+      "customerId": 3,
+      "customerName": "Casey Morgan",
+      "firstName": "Casey",
+      "lastName": "Morgan",
+      "customerTypeId": 1,
+      "email": "casey.morgan@example.com",
+      "phone": "555-0103",
+      "street01": "300 Test Rd",
+      "cityName": "Mockville",
+      "stateAbr": "TX",
+      "zipCode5": "00003"
+    },
+    {
+      "customerId": 4,
+      "customerName": "Taylor Quinn",
+      "firstName": "Taylor",
+      "lastName": "Quinn",
+      "customerTypeId": 1,
+      "email": "taylor.quinn@example.com",
+      "phone": "555-0104",
+      "street01": "400 Fixture Ln",
+      "cityName": "Mockville",
+      "stateAbr": "TX",
+      "zipCode5": "00004"
+    }
+  ],
+  "acquisitions": [
+    {
+      "acquisitionId": 10,
+      "approvalDate": "2026-01-15",
+      "vendorId": 21,
+      "lines": [
+        {
+          "detailId": 101,
+          "productId": 11,
+          "quantity": 3,
+          "perPrice": 280
+        },
+        {
+          "detailId": 102,
+          "productId": 12,
+          "quantity": 1,
+          "perPrice": 310
+        }
+      ]
+    },
+    {
+      "acquisitionId": 11,
+      "approvalDate": "2026-03-02",
+      "vendorId": 22,
+      "lines": [
+        {
+          "detailId": 103,
+          "productId": 13,
+          "quantity": 2,
+          "perPrice": 350
+        },
+        {
+          "detailId": 104,
+          "productId": 12,
+          "quantity": 2,
+          "perPrice": 305
+        }
+      ]
+    },
+    {
+      "acquisitionId": 12,
+      "approvalDate": "2026-09-10",
+      "vendorId": 21,
+      "lines": [
+        {
+          "detailId": 105,
+          "productId": 11,
+          "quantity": 2,
+          "perPrice": 285
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "receiveId": 1,
+      "acquisitionId": 10,
+      "receiveDate": "2026-01-20",
+      "locationId": 1,
+      "invoiceNumber": "VI-1001",
+      "invoiceAmount": 1150,
+      "lines": [
+        {
+          "receiveDetailId": 1,
+          "productId": 11,
+          "quantity": 3,
+          "perPrice": 280
+        },
+        {
+          "receiveDetailId": 2,
+          "productId": 12,
+          "quantity": 1,
+          "perPrice": 310
+        }
+      ]
+    },
+    {
+      "receiveId": 2,
+      "acquisitionId": 11,
+      "receiveDate": "2026-03-06",
+      "locationId": 1,
+      "invoiceNumber": "VI-2040",
+      "invoiceAmount": 1310,
+      "lines": [
+        {
+          "receiveDetailId": 3,
+          "productId": 13,
+          "quantity": 2,
+          "perPrice": 350
+        },
+        {
+          "receiveDetailId": 4,
+          "productId": 12,
+          "quantity": 2,
+          "perPrice": 305
+        }
+      ]
+    },
+    {
+      "receiveId": 3,
+      "acquisitionId": 12,
+      "receiveDate": "2026-09-12",
+      "locationId": 1,
+      "invoiceNumber": "VI-3310",
+      "invoiceAmount": 570,
+      "lines": [
+        {
+          "receiveDetailId": 5,
+          "productId": 11,
+          "quantity": 2,
+          "perPrice": 285
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "invoiceId": 501,
+      "invoiceNumber": "INV-0501",
+      "invoiceDate": "2026-02-10",
+      "customerId": 1,
+      "shippingAmount": 0,
+      "lines": [
+        {
+          "invoiceDetailId": 1,
+          "productId": 11,
+          "productName": "Summit Trail-22 Rifle",
+          "quantity": 1,
+          "perPrice": 450,
+          "discountAmount": 0,
+          "serialNumber": "DEMO-SN-0002",
+          "inventoryId": 2002
+        }
+      ]
+    },
+    {
+      "invoiceId": 502,
+      "invoiceNumber": "INV-0502",
+      "invoiceDate": "2026-04-20",
+      "customerId": 2,
+      "shippingAmount": 0,
+      "lines": [
+        {
+          "invoiceDetailId": 2,
+          "productId": 13,
+          "productName": "Ridgeline Scout 12 Shotgun",
+          "quantity": 1,
+          "perPrice": 520,
+          "discountAmount": 20,
+          "serialNumber": "DEMO-SN-0005",
+          "inventoryId": 2005
+        }
+      ]
+    },
+    {
+      "invoiceId": 503,
+      "invoiceNumber": "INV-0503",
+      "invoiceDate": "2026-05-15",
+      "customerId": 3,
+      "shippingAmount": 25,
+      "fflDealerName": "Pinecrest Outfitters",
+      "fflNumber": "DEMO-33-33333",
+      "lines": [
+        {
+          "invoiceDetailId": 3,
+          "productId": 12,
+          "productName": "Lakeside Harbor Compact Pistol",
+          "quantity": 1,
+          "perPrice": 430,
+          "discountAmount": 0,
+          "serialNumber": "DEMO-SN-0007",
+          "inventoryId": 2007
+        }
+      ]
+    },
+    {
+      "invoiceId": 504,
+      "invoiceNumber": "INV-0504",
+      "invoiceDate": "2026-10-05",
+      "customerId": 4,
+      "shippingAmount": 0,
+      "lines": [
+        {
+          "invoiceDetailId": 4,
+          "productId": 11,
+          "productName": "Summit Trail-22 Rifle",
+          "quantity": 1,
+          "perPrice": 465,
+          "discountAmount": 0,
+          "serialNumber": "DEMO-SN-0009",
+          "inventoryId": 2009
+        },
+        {
+          "invoiceDetailId": 5,
+          "productId": 14,
+          "productName": "Summit Cleaning Kit",
+          "quantity": 1,
+          "perPrice": 15,
+          "discountAmount": 0
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "inventoryId": 2001,
+      "productId": 11,
+      "productName": "Summit Trail-22 Rifle",
+      "manufactureName": "Summit Arms",
+      "caliber": "22 LR",
+      "typeCode": "Rifle",
+      "modelName": "Trail-22",
+      "serialNumber": "DEMO-SN-0001",
+      "statusName": "In-Stock",
+      "acquisitionId": 10,
+      "approvalDate": "2026-01-15",
+      "acquisitionDetailId": 101,
+      "receiveId": 1,
+      "receiveDetailId": 1,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-01-20",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 1
+    },
+    {
+      "inventoryId": 2002,
+      "productId": 11,
+      "productName": "Summit Trail-22 Rifle",
+      "manufactureName": "Summit Arms",
+      "caliber": "22 LR",
+      "typeCode": "Rifle",
+      "modelName": "Trail-22",
+      "serialNumber": "DEMO-SN-0002",
+      "statusName": "DONE",
+      "acquisitionId": 10,
+      "approvalDate": "2026-01-15",
+      "acquisitionDetailId": 101,
+      "receiveId": 1,
+      "receiveDetailId": 1,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-01-20",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 2,
+      "invoiceId": 501,
+      "invoiceNumber": "INV-0501",
+      "invoiceDetailId": 1,
+      "invoiceDate": "2026-02-10",
+      "customerName": "Alex Rivera",
+      "customerAddress": "100 Example Ave, Demo City TX 00001",
+      "customerTypeId": 1
+    },
+    {
+      "inventoryId": 2003,
+      "productId": 11,
+      "productName": "Summit Trail-22 Rifle",
+      "manufactureName": "Summit Arms",
+      "caliber": "22 LR",
+      "typeCode": "Rifle",
+      "modelName": "Trail-22",
+      "serialNumber": "DEMO-SN-0003",
+      "statusName": "In-Stock",
+      "acquisitionId": 10,
+      "approvalDate": "2026-01-15",
+      "acquisitionDetailId": 101,
+      "receiveId": 1,
+      "receiveDetailId": 1,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-01-20",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 3,
+      "bookComment": "Caliber spelling corrected after receiving.",
+      "logChangesJson": [
+        {
+          "inventoryId": 2003,
+          "productId": 11,
+          "productName": "Summit Trail-22 Rifle",
+          "manufactureName": "Summit Arms",
+          "caliber": "22LR",
+          "typeCode": "Rifle",
+          "modelName": "Trail-22",
+          "serialNumber": "DEMO-SN-0003",
+          "statusName": "In-Stock",
+          "acquisitionId": 10,
+          "approvalDate": "2026-01-15",
+          "acquisitionDetailId": 101,
+          "receiveId": 1,
+          "receiveDetailId": 1,
+          "vendorId": 21,
+          "acquiredFromName": "Cedar Ridge Supply",
+          "acquiredFromFFL": "DEMO-11-11111",
+          "acquireDate": "2026-01-20",
+          "createByName": "demo",
+          "pageNumber": 1,
+          "lineNumber": 3,
+          "dataTo": "2026-02-01T10:15:00"
+        }
+      ]
+    },
+    {
+      "inventoryId": 2004,
+      "productId": 12,
+      "productName": "Lakeside Harbor Compact Pistol",
+      "manufactureName": "Lakeside Firearms",
+      "caliber": "9mm",
+      "typeCode": "Pistol",
+      "modelName": "Harbor Compact",
+      "serialNumber": "DEMO-SN-0004",
+      "statusName": "In-Stock",
+      "acquisitionId": 10,
+      "approvalDate": "2026-01-15",
+      "acquisitionDetailId": 102,
+      "receiveId": 1,
+      "receiveDetailId": 2,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-01-20",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 4
+    },
+    {
+      "inventoryId": 2005,
+      "productId": 13,
+      "productName": "Ridgeline Scout 12 Shotgun",
+      "manufactureName": "Ridgeline Works",
+      "caliber": "12 GA",
+      "typeCode": "Shotgun",
+      "modelName": "Scout 12",
+      "serialNumber": "DEMO-SN-0005",
+      "statusName": "DONE",
+      "acquisitionId": 11,
+      "approvalDate": "2026-03-02",
+      "acquisitionDetailId": 103,
+      "receiveId": 2,
+      "receiveDetailId": 3,
+      "vendorId": 22,
+      "acquiredFromName": "Harbor Imports LLC",
+      "acquiredFromFFL": "DEMO-22-22222",
+      "acquireDate": "2026-03-06",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 5,
+      "invoiceId": 502,
+      "invoiceNumber": "INV-0502",
+      "invoiceDetailId": 2,
+      "invoiceDate": "2026-04-20",
+      "customerName": "Jordan Blake",
+      "customerAddress": "200 Sample St, Demo City TX 00002",
+      "customerTypeId": 1
+    },
+    {
+      "inventoryId": 2006,
+      "productId": 13,
+      "productName": "Ridgeline Scout 12 Shotgun",
+      "manufactureName": "Ridgeline Works",
+      "caliber": "12 GA",
+      "typeCode": "Shotgun",
+      "modelName": "Scout 12",
+      "serialNumber": "DEMO-SN-0006",
+      "statusName": "In-Stock",
+      "acquisitionId": 11,
+      "approvalDate": "2026-03-02",
+      "acquisitionDetailId": 103,
+      "receiveId": 2,
+      "receiveDetailId": 3,
+      "vendorId": 22,
+      "acquiredFromName": "Harbor Imports LLC",
+      "acquiredFromFFL": "DEMO-22-22222",
+      "acquireDate": "2026-03-06",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 6
+    },
+    {
+      "inventoryId": 2007,
+      "productId": 12,
+      "productName": "Lakeside Harbor Compact Pistol",
+      "manufactureName": "Lakeside Firearms",
+      "caliber": "9mm",
+      "typeCode": "Pistol",
+      "modelName": "Harbor Compact",
+      "serialNumber": "DEMO-SN-0007",
+      "statusName": "DONE",
+      "acquisitionId": 11,
+      "approvalDate": "2026-03-02",
+      "acquisitionDetailId": 104,
+      "receiveId": 2,
+      "receiveDetailId": 4,
+      "vendorId": 22,
+      "acquiredFromName": "Harbor Imports LLC",
+      "acquiredFromFFL": "DEMO-22-22222",
+      "acquireDate": "2026-03-06",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 7,
+      "invoiceId": 503,
+      "invoiceNumber": "INV-0503",
+      "invoiceDetailId": 3,
+      "invoiceDate": "2026-05-15",
+      "customerName": "Casey Morgan",
+      "customerAddress": "300 Test Rd, Mockville TX 00003",
+      "customerTypeId": 1,
+      "fflDealerName": "Pinecrest Outfitters",
+      "fflNumber": "DEMO-33-33333"
+    },
+    {
+      "inventoryId": 2008,
+      "productId": 12,
+      "productName": "Lakeside Harbor Compact Pistol",
+      "manufactureName": "Lakeside Firearms",
+      "caliber": "9mm",
+      "typeCode": "Pistol",
+      "modelName": "Harbor Compact",
+      "serialNumber": "DEMO-SN-0008",
+      "statusName": "In-Stock",
+      "acquisitionId": 11,
+      "approvalDate": "2026-03-02",
+      "acquisitionDetailId": 104,
+      "receiveId": 2,
+      "receiveDetailId": 4,
+      "vendorId": 22,
+      "acquiredFromName": "Harbor Imports LLC",
+      "acquiredFromFFL": "DEMO-22-22222",
+      "acquireDate": "2026-03-06",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 8
+    },
+    {
+      "inventoryId": 2009,
+      "productId": 11,
+      "productName": "Summit Trail-22 Rifle",
+      "manufactureName": "Summit Arms",
+      "caliber": "22 LR",
+      "typeCode": "Rifle",
+      "modelName": "Trail-22",
+      "serialNumber": "DEMO-SN-0009",
+      "statusName": "DONE",
+      "acquisitionId": 12,
+      "approvalDate": "2026-09-10",
+      "acquisitionDetailId": 105,
+      "receiveId": 3,
+      "receiveDetailId": 5,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-09-12",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 9,
+      "invoiceId": 504,
+      "invoiceNumber": "INV-0504",
+      "invoiceDetailId": 4,
+      "invoiceDate": "2026-10-05",
+      "customerName": "Taylor Quinn",
+      "customerAddress": "400 Fixture Ln, Mockville TX 00004",
+      "customerTypeId": 1
+    },
+    {
+      "inventoryId": 2010,
+      "productId": 11,
+      "productName": "Summit Trail-22 Rifle",
+      "manufactureName": "Summit Arms",
+      "caliber": "22 LR",
+      "typeCode": "Rifle",
+      "modelName": "Trail-22",
+      "serialNumber": "DEMO-SN-0010",
+      "statusName": "In-Stock",
+      "acquisitionId": 12,
+      "approvalDate": "2026-09-10",
+      "acquisitionDetailId": 105,
+      "receiveId": 3,
+      "receiveDetailId": 5,
+      "vendorId": 21,
+      "acquiredFromName": "Cedar Ridge Supply",
+      "acquiredFromFFL": "DEMO-11-11111",
+      "acquireDate": "2026-09-12",
+      "createByName": "demo",
+      "pageNumber": 1,
+      "lineNumber": 10
+    }
+  ]
+}

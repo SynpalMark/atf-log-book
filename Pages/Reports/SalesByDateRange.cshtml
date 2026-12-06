@@ -1,0 +1,135 @@
+@page
+@model SalesByDateRangeModel
+@{
+    ViewData["Title"] = "Sales by date";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Reports</p>
+            <h1>Sales by date</h1>
+            <p class="lede">One row per invoice. Open an invoice to see its lines.</p>
+        </div>
+        @if (Model.ErrorMessage is null)
+        {
+            <dl class="stats">
+                <div>
+                    <dt>Invoices</dt>
+                    <dd>@Model.InvoiceCount</dd>
+                </div>
+                <div>
+                    <dt>Lines</dt>
+                    <dd>@Model.LineCount</dd>
+                </div>
+                <div>
+                    <dt>Invoice total</dt>
+                    <dd>@Model.AmountTotal.ToString("C0")</dd>
+                </div>
+            </dl>
+        }
+    </header>
+
+    <div class="sheet range">
+        <form method="get">
+            <label>
+                Start
+                <input type="date" name="Start" value="@Model.Start.ToString("yyyy-MM-dd")" required />
+            </label>
+            <label>
+                End
+                <input type="date" name="End" value="@Model.End.ToString("yyyy-MM-dd")" required />
+            </label>
+            <button type="submit">Show sales</button>
+        </form>
+        <div class="actions">
+            <a href="/Reports/SalesPrint?Start=@Model.Start.ToString("yyyy-MM-dd")&End=@Model.End.ToString("yyyy-MM-dd")" target="_blank">Print</a>
+            <a asp-page-handler="Download" asp-route-Start="@Model.Start.ToString("yyyy-MM-dd")" asp-route-End="@Model.End.ToString("yyyy-MM-dd")">Download</a>
+        </div>
+    </div>
+
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+    else if (Model.Lines.Count == 0)
+    {
+        <p class="empty">No sales in this range.</p>
+    }
+    else
+    {
+        <div class="sheet sale-list">
+            <div class="sale sale-head" aria-hidden="true">
+                <span>Date</span>
+                <span>Invoice</span>
+                <span>Customer</span>
+                <span>Firearm</span>
+                <span>Serial number</span>
+                <span>Transferred to</span>
+                <span>Total</span>
+                <span></span>
+            </div>
+            @foreach (var invoice in Model.Lines)
+            {
+                <article class="entry">
+                    <div class="sale">
+                        <span>@invoice.DateLabel</span>
+                        <span>
+                            <span class="who">@invoice.InvoiceLabel</span>
+                            <span class="meta">Id @invoice.InvoiceId</span>
+                        </span>
+                        <span>@invoice.CustomerName</span>
+                        <span class="stack">
+                            @foreach (var gun in invoice.Firearms)
+                            {
+                                <span>@gun.ProductName</span>
+                            }
+                        </span>
+                        <span class="stack">
+                            @foreach (var gun in invoice.Firearms)
+                            {
+                                <span>@gun.SerialNumber</span>
+                            }
+                        </span>
+                        <span>
+                            <span class="who">@invoice.FflDealerName</span>
+                            <span class="meta">@invoice.FflNumber</span>
+                        </span>
+                        <span class="money">@invoice.TotalLabel</span>
+                        <button type="button" class="details" aria-expanded="false">Details</button>
+                    </div>
+                    <div class="record" hidden>
+                        <p class="meta">Shipping @invoice.ShippingLabel · Discount @invoice.DiscountLabel</p>
+                        <table class="report">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Serial number</th>
+                                    <th class="num">Qty</th>
+                                    <th class="num">Price</th>
+                                    <th class="num">Discount</th>
+                                    <th class="num">Amount</th>
+                                    <th>Inventory</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var line in invoice.DetailJson)
+                                {
+                                    <tr>
+                                        <td>@line.ProductName</td>
+                                        <td>@line.SerialNumber</td>
+                                        <td class="num">@line.Quantity</td>
+                                        <td class="num">@line.PriceLabel</td>
+                                        <td class="num">@line.DiscountLabel</td>
+                                        <td class="num">@line.AmountLabel</td>
+                                        <td>@(line.InventoryId?.ToString() ?? "")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>

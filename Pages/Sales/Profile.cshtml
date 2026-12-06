@@ -1,0 +1,110 @@
+@page
+@model ProfileModel
+@{
+    ViewData["Title"] = "Customer profile";
+}
+
+<div class="page">
+    <header class="mast">
+        <div>
+            <p class="kicker">Sales</p>
+            <h1>Customer profile</h1>
+            <p class="lede">Update the name, email, phone, and address.</p>
+        </div>
+    </header>
+
+    <form class="sheet range" method="get">
+        <label>
+            Find a customer
+            <input type="search" name="Q" value="@Model.Q" placeholder="Name or customer id" />
+        </label>
+        <button type="submit">Search</button>
+    </form>
+
+    @if (Model.Matches.Count > 0)
+    {
+        <div class="sheet">
+            <table class="report">
+                <thead>
+                    <tr><th>Customer</th><th>Email</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model.Matches)
+                    {
+                        <tr>
+                            <td>@customer.Label</td>
+                            <td>@customer.Email</td>
+                            <td><a href="/Sales/Profile?CustomerId=@customer.CustomerId">Edit</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (Model.Message is not null)
+    {
+        <p class="count">@Model.Message</p>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <p class="error" role="alert">@Model.ErrorMessage</p>
+    }
+
+    @if (Model.Found)
+    {
+        <form method="post" class="sheet ops">
+            <input type="hidden" asp-for="CustomerId" />
+            <div class="ops-row">
+                <label>
+                    First name
+                    <input asp-for="FirstName" maxlength="50" />
+                </label>
+                <label>
+                    Last name
+                    <input asp-for="LastName" maxlength="50" />
+                </label>
+                <label>
+                    Display name
+                    <input asp-for="CustomerName" maxlength="100" />
+                </label>
+            </div>
+            <div class="ops-row">
+                <label>
+                    Email
+                    <input asp-for="Email" type="email" maxlength="100" />
+                </label>
+                <label>
+                    Phone
+                    <input asp-for="Phone" maxlength="20" />
+                </label>
+            </div>
+            <div class="ops-row">
+                <label>
+                    Street
+                    <input asp-for="Street01" maxlength="100" />
+                </label>
+                <label>
+                    Street 2
+                    <input asp-for="Street02" maxlength="100" />
+                </label>
+                <label>
+                    City
+                    <input asp-for="CityName" maxlength="50" />
+                </label>
+                <label>
+                    State
+                    <input asp-for="StateAbr" maxlength="2" />
+                </label>
+            </div>
+            <label>
+                ZIP
+                <input asp-for="ZipCode5" maxlength="5" />
+            </label>
+            <div class="actions">
+                <button type="submit">Save profile</button>
+                <a href="/Sales/Invoice?CustomerId=@Model.CustomerId">Create an invoice</a>
+            </div>
+        </form>
+    }
+</div>
